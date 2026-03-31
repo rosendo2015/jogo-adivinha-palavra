@@ -16,9 +16,6 @@ export function App() {
   const [lettersUsed, setLettersUsed] = useState<LettersUsedProps[]>([]) // letras usadas
   const [challenge, setChallenge] = useState<Challenge | null>(null)
 
-  function handleRestart() {
-    confirm('Reiniciar o jogo');
-  }
   function startGame() {
     const index = Math.floor(Math.random() * WORDS.length);
     const randomWord = WORDS[index];
@@ -27,6 +24,11 @@ export function App() {
     setAttempts(0);
     setLetter("");
     setLettersUsed([]);
+  }
+  function handleRestart() {
+    if (confirm('Reiniciar o jogo?')) {
+      startGame();
+    }
   }
   function endGame(message: string) {
     alert(message);
@@ -73,10 +75,10 @@ export function App() {
       const correctLetters = lettersUsed.filter((letter) => letter.correct).map((letter) => letter.value.toUpperCase());
       const hasWon = wordLetters.every((letter) => correctLetters.includes(letter.toUpperCase()));
       if (hasWon) {
-        alert('Parabéns, você ganhou! A palavra era: ' + challenge.word);
+        endGame('Parabéns, você ganhou! A palavra era: ' + challenge.word);
         startGame();
       } else if (attempts >= challenge.word.length + 5) {
-        alert('Que pena, você perdeu! A palavra era: ' + challenge.word);
+        endGame('Que pena, você perdeu! A palavra era: ' + challenge.word);
         startGame();
       }
     }, 500)
