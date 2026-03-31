@@ -23,8 +23,14 @@ export function App() {
     const index = Math.floor(Math.random() * WORDS.length);
     const randomWord = WORDS[index];
     setChallenge(randomWord);
+    setScore(0);
     setAttempts(0);
     setLetter("");
+    setLettersUsed([]);
+  }
+  function endGame(message: string) {
+    alert(message);
+    startGame();
   }
   function handleConfirm() {
     if (!challenge) {
@@ -62,22 +68,22 @@ export function App() {
     if (!challenge) {
       return;
     }
-    const wordLetters = challenge.word.split('');
-    const correctLetters = lettersUsed.filter((letter) => letter.correct).map((letter) => letter.value.toUpperCase());
-    const hasWon = wordLetters.every((letter) => correctLetters.includes(letter.toUpperCase()));
-    if (hasWon) {
-      alert('Parabéns, você ganhou! A palavra era: ' + challenge.word);
-      startGame();
-    } else if (attempts >= challenge.word.length + 5) {
-      alert('Que pena, você perdeu! A palavra era: ' + challenge.word);
-      startGame();
-    }
-  }, [lettersUsed, attempts])
-
+    setTimeout(() => {
+      const wordLetters = challenge.word.split('');
+      const correctLetters = lettersUsed.filter((letter) => letter.correct).map((letter) => letter.value.toUpperCase());
+      const hasWon = wordLetters.every((letter) => correctLetters.includes(letter.toUpperCase()));
+      if (hasWon) {
+        alert('Parabéns, você ganhou! A palavra era: ' + challenge.word);
+        startGame();
+      } else if (attempts >= challenge.word.length + 5) {
+        alert('Que pena, você perdeu! A palavra era: ' + challenge.word);
+        startGame();
+      }
+    }, 500)
+  }, [score, lettersUsed.length])
   if (!challenge) {
-    return <div>Carregando...</div>
+    return;
   }
-
   return (
     <div className={styles.container}>
       <main>
